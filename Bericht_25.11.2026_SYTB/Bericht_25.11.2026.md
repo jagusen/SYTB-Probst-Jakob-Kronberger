@@ -1,4 +1,4 @@
-#  Bericht am 11.11.2026
+#  Bericht am 25.11.2026
 
 
 - Fach: SYTB Übungen
@@ -9,7 +9,7 @@
 
 - Klasse: 3AHITS
 
-- Datum: 6.12.2026
+- Datum: 25.11.2026
 
 - Link zur Aufgabenstellung: https://github.com/HTL-Braunau-probst/SYTB-3-LAB-AHITS24/blob/main/0502_test_ue.md
 
@@ -150,7 +150,7 @@ Max,22.09.2024,16,Bücher
 - `Textdatei` , `Betrag_min` und `Betrag_max` sind die zu übergebenden Argumente
 - `awk` : Die Datei wird Zeile für Zeile durchlaufen 
 - Das `-F` legt das Spaltentrennzeichen fest und mit `-v` werden der min und max Betrag an awk übergeben
-- Danach werden die Vergleiche gemacht ob der Inhalt der dritten Spalte größer als der Min-Betrag ist und kleiner als der Max-Betrag ist 
+- Danach werden die Vergleiche gemacht ob der Inhalt der dritten Spalte größer oder gleich als der Min-Betrag ist und kleiner oder gleich als der Max-Betrag ist 
 - Wenn das erfüllt ist wird die Zeile ausgegeben
 
 --- 
