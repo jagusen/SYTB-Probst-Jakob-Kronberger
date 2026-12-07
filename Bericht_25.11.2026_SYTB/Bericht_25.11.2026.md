@@ -41,7 +41,7 @@ Ausgabe
 $ ./Skript.sh datei.txt
 Datei ist zu groß
 ```
--> Kurze Erlärung:
+-> Kurze Erklärung:
 - Zuerst lege ich fest dass die Variable `datei` als erstes Argument übergeben wird, um die Größe von datei.txt zu ermitteln benutze ich `groesse=$(stat --printf="%s" "$datei")` und speichere es in der Varialbe groesse . Am Ende vergleiche ich ob `groesse` größer als 100 ist und falls dies der Fall ist wird `Datei ist zu groß aus` ausgegeben
 
 ---
@@ -62,7 +62,7 @@ Größe OK
 ```
 
 -> Kurze Erklärung:
-- Das einzige was ich hier verändert hab ist, dass ich am Ende noch zwei Pipes drangehängt und einen weiteren echo-Befehl. Somit wirkt es wie eine if-else Bedingung, sprich wenn die Datei kleiner oder gleich 100 Bytes ist wird `Größe OK` ausgegeben
+- Das einzige was ich hier verändert hab ist, dass ich am Ende noch zwei Pipes und einen weiteren echo-Befehl hinzugefügt habe. Somit wirkt es wie eine if-else Bedingung, sprich wenn die Datei kleiner oder gleich 100 Bytes ist wird `Größe OK` ausgegeben
 
 ---
 
@@ -98,7 +98,7 @@ Verzeichnis erstellt
 <br>
 
 -> Kurze Erklärung:
-- Zuerst lege ich die Variable Verzeichnis als erstes Argument fest
+- Zuerst lege ich die Variable `Verzeichnis` als erstes Argument fest
 
 - Dann teste ich mit `test -d` ob es ein Verzeichnis ist und ob es bereits existiert
 
