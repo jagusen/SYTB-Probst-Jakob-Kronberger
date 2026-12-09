@@ -70,15 +70,41 @@ Kurze Erklärung: Zuerst habe ich zwei Variablen als Argumente angelegt, danach 
 ---
 
 ### Übung (Directory)
+
+*Schreibe ein Skript makedir.sh, das mit einem Argument aufgerufen wird.*
+
+*$ ./makedir.sh xyz*
+*Ein Directory mit dem Namen xyz soll angelegt werden, falls es nicht* *existiert. Im Directory lege eine Datei mit dem Namen xyz.txt und Inhalt xyz* *an.*
+
+*Existiert das Directory bereits, soll eine Fehlermeldung ausgegeben werden* *und das Skript mit Exit-Status 1 beendet werden.* 
+
+Kommandos:
+```sh
+name=$1
+
+if [ -d "$name" ]
+then 
+echo "Warning: Verzeichnis existiert schon"
+exit 1
+
+else
+mkdir "$name"
+echo "$name" > "$name/$name.txt" 
+fi
+```
+
+-> Kurze Erklärung: 
+- Zuerst legst du eine Variable an und legst sie als erstes Argument fest
+- In der if-Abfrage prüfst du zuerst mit `-d` ob das übergebene Verzeichnis ein Verzeichnis ist und schon existiert. 
+- Wenn das der Fall ist gibst du eine Warning aus und den exit Status
+- Wenn das Verzeichnis nicht existiert, wirst du in die else-Bedingung weitergeleitet und dort wird zuerst das Verzeichnis erstellt
+- Danach wird der Text über das `>` in die Datei übertragen, also zuerst wird eine Datei erstellt und der Text hineingeschrieben
+
+
+--- 
+
+### Übung (Integritätscheck)
 <i>
-Schreibe ein Skript makedir.sh, das mit einem Argument aufgerufen wird.
-
-$ ./makedir.sh xyz
-Ein Directory mit dem Namen xyz soll angelegt werden, falls es nicht existiert. Im Directory lege eine Datei mit dem Namen xyz.txt und Inhalt xyz an.
-
-Existiert das Directory bereits, soll eine Fehlermeldung ausgegeben werden und das Skript mit Exit-Status 1 beendet werden.
-
-Übung (Integritätscheck)
 Beim Download von Software wird oft ein SHA-256 Hash angegeben. Damit kann geprüft werden, ob die Datei unverändert ist (z.B. nicht durch Angreifer manipuliert wurde).
 
 Schreibe ein Skript checkhash.sh, das einen Dateinamen und den erwarteten Hash als Argumente übernimmt:
@@ -93,4 +119,5 @@ Hinweise:
 
 sha256sum datei.txt gibt den Hash und den Dateinamen aus – verwende cut, um nur den Hash zu erhalten.
 Verwende command substitution, um den Hash in einer Variable zu speichern.
+
 <i>
