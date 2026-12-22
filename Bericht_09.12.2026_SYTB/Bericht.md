@@ -346,15 +346,21 @@ Kommando:
 ```sh
 $ ./number.sh test.txt
 ```
+-> Nach diesem Befehl werden nur die Nummerierungen ausgeführt aber noch nichts ausgegeben deswegen überprüfe ich noch mit `cat test.txt` ob wirklich alles numeriert wurde
 
-Ausgabe (cat test.txt):
+Eingabe:
+```sh
+cat test.txt
+```
+
+Ausgabe :
 ```sh
 1 bbb eins
 2 ccc zwei
 3 aaa drei
 ```
 
--> Jetzt hat `test.txt` alle Rechte und die zeilen werden normal wie gewünscht numeriert
+-> Weil `test.txt` alle Rechte hat werden die Zeilen wie gewünscht nummeriert und kein fehlercode ausgegeben
 
 
 
