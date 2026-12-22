@@ -5,9 +5,9 @@
 
 - Thema: If
 
-- Name: Jakob Kronberger
+- Name: 
 
-- Klasse: 3AHITS
+- Klasse: 
 
 - Datum: 9.12.2026
 
