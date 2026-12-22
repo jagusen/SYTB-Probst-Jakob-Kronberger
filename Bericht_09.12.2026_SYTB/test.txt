@@ -1,3 +1,3 @@
-1 1 1 bbb eins
-2 2 2 ccc zwei
-3 3 3 aaa drei
+1 bbb eins
+2 ccc zwei
+3 aaa drei

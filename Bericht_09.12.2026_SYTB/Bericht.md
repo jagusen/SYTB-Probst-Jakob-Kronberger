@@ -5,9 +5,9 @@
 
 - Thema: If
 
-- Name: 
+- Name: Jakob Kronberger
 
-- Klasse: 
+- Klasse: 3AHITS
 
 - Datum: 9.12.2026
 
@@ -39,11 +39,12 @@ echo "$zahl2"
 fi
 ```
 
-Kurze Erklärung: Zuerst habe ich zwei Variablen als Argumente angelegt, danach hab ich die Überprüfungen gemacht, zuerst wird geprüft ob `Zahl1>Zahl2`. Wenn das richtig ist, wird einfach die Zahl1 ausgegeben. Falls das nicht der Fall ist wirst du in eine else-Abfrage weitergeleitet. Mit `fi` beendest du die Abfrage
+Kurze Erklärung: Zuerst habe ich zwei Variablen als Argumente angelegt, danach hab ich die Überprüfungen gemacht, zuerst wird geprüft ob `Zahl1>Zahl2` . Wenn das richtig ist, wird einfach die Zahl1 ausgegeben. Falls das nicht der Fall ist wirst du in einen else-Zweig weitergeleitet. Mit `fi` beendest du die Abfrage
 
 - Ausgabe(wenn $1 > $2):
  ```sh
  $ ./Skript.sh 2 1 
+ 
  2
  ```
 -> Bei der ersten if-Abfrage wird sofort die 2 ausgegeben, weil `zahl1>zahl2`
@@ -53,6 +54,7 @@ Kurze Erklärung: Zuerst habe ich zwei Variablen als Argumente angelegt, danach 
 - Ausgabe(wenn $1 < $2):
  ```sh
  $ ./Skript.sh 1 2 
+ 
  2
  ```
  -> Diesmal wird über die else-Bedingung die 2 ausgegeben, weil `zahl2>zahl1`
@@ -62,6 +64,7 @@ Kurze Erklärung: Zuerst habe ich zwei Variablen als Argumente angelegt, danach 
  - Ausgabe(wenn $1=$2):
  ```sh
  $ ./Skript.sh 2 2 
+ 
  2
  ```
 
@@ -100,6 +103,39 @@ fi
 - Wenn das Verzeichnis nicht existiert, wirst du in die else-Bedingung weitergeleitet und dort wird zuerst das Verzeichnis erstellt
 - Danach wird der Text über das `>` in die Datei übertragen, also zuerst wird eine Datei erstellt und der Text hineingeschrieben
 
+### Tests: 
+
+1. Verzeichnis existiert noch nicht: 
+
+Kommando:
+```sh
+$ ./makedir.sh xyz
+```
+
+Ausgabe:
+```
+Es gibt keine Direkte Ausgabe, weil im else-Zweig kein Text ausgegeben wird aber die Datei mit dem Inhalt wurde erfolgreich erstellt 
+```
+
+2. Verzeichnis existiert bereits:
+
+Kommando:
+```sh
+$ ./makedir.sh xyz
+```
+
+Ausgabe:
+```
+Warning: Verzeichnis existiert schon
+
+```
+
+-> Exit Status prüfen: 
+```sh
+$ echo $?
+1
+```
+-> Wie im Skript geschrieben wird der richtie Exit Status ausgegeben
 
 --- 
 
@@ -256,6 +292,7 @@ Kurze Erklärung:
 - In den nächsten Schritten prüfe ich ob die Datei existiert `(-f)` , sie Leserechte hat `(-r)` und ob sie leer ist `(-s)`
 - Falls mit der Datei alles passt wird man in die else-Abfrage weitergeleitet
 - Mit `nl` werden zuerst alle Zeilen der Datei numeriert, danach wird mit `-w 1 -s` die Mindestbreite der Zeilennummern festgelegt. `-s " "` fügt ein Leerzeichen zwischen Nummer und Text ein. Danach wird nur noch die Datei angegeben, die nummeriert werden soll und das Ergebnis wird dann in eine temporäre datei gespeichert
+- Mit `mv` wird die ursprüngliche Datei durch `temp.txt` mit den nummerierten Zeilen ersetzt.
 
 ### Testen 
 
@@ -279,7 +316,7 @@ Warnung: Datei existiert nicht
 
 Kommando:
 ```sh
-./number.sh unbekannt.txt
+./number.sh test.txt
 ```
 
 Ausgabe:
@@ -301,10 +338,30 @@ Ausgabe:
 Warnung: Datei ist leer
 ```
 
+4. 
+
+-> Zuerst datei wieder auf den alten Stand zurücksetzen: `$ printf "bbb eins\nccc zwei\naaa drei\n" > test.txt`
+
+Kommando:
+```sh
+$ ./number.sh test.txt
+```
+
+Ausgabe (cat test.txt):
+```sh
+1 bbb eins
+2 ccc zwei
+3 aaa drei
+```
+
+-> Jetzt hat alle Rechte und die zeilen werden normal wie gewünscht numeriert
+
+
+
 --- 
 
 Anmerkung: 
-- Ich haber bei der Challange Übung KI benutzt weil ich nicht wusste wie ich nl benutzen sollte, der Bericht ist aber vollkommen selbst verfasst 
+- Ich habe bei der Challange Übung KI benutzt weil ich nicht wusste wie ich nl benutzen sollte, und um es mehr zu verstehen, der Bericht ist aber vollkommen selbst verfasst 
 
 - Nicht gemachte Aufgabe: 
 
