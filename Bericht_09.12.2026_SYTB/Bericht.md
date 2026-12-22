@@ -114,7 +114,7 @@ $ ./makedir.sh xyz
 
 Ausgabe:
 ```
-Es gibt keine Direkte Ausgabe, weil im else-Zweig kein Text ausgegeben wird aber die Datei mit dem Inhalt wurde erfolgreich erstellt 
+Es gibt keine Direkte Ausgabe, weil im else-Zweig kein Text ausgegeben wird aber das Verzeichnis xyz mit der beinhalteten Texdatei xyz mit dem Inhalt xyz wurde erfolgreich erstellt
 ```
 
 2. Verzeichnis existiert bereits:
@@ -354,7 +354,7 @@ Ausgabe (cat test.txt):
 3 aaa drei
 ```
 
--> Jetzt hat alle Rechte und die zeilen werden normal wie gewünscht numeriert
+-> Jetzt hat `test.txt` alle Rechte und die zeilen werden normal wie gewünscht numeriert
 
 
 
