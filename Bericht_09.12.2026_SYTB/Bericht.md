@@ -120,4 +120,192 @@ Hinweise:
 sha256sum datei.txt gibt den Hash und den Dateinamen aus – verwende cut, um nur den Hash zu erhalten.
 Verwende command substitution, um den Hash in einer Variable zu speichern.
 
+</i>
+
+
+Kommandos: 
+```sh
+datei=$1
+hash=$2
+
+if [ -f "$datei" ]
+then
+    aktueller_hash=$(sha256sum "$datei" | cut -d " " -f 1)
+    if [ "$aktueller_hash" = "$hash" ]
+    then
+        echo "OK: Die Datei ist unverändert"
+    else
+        echo "WARNUNG: Datei wurde verändert"
+    fi
+else
+    echo "Fehler: Datei existiert nicht"
+fi
+```
+
+Kurze Erklärung:
+
+- Zuerst lege ich zwei Variablen als zu übergebende Argumente fest 
+- Danach frage ich in der ersten if-Abfrage mit `-f "datei"` ab, ob die Datei schon erstellt wurde
+- Falls das der Fall ist rechne ich  zuerst mit `sha256sum "$datei" ` den Wert in sha256 um und danach wird das erste Feld genommen und alles in die Variable `aktueller_hash` gespeichert
+- Zu letzt prüfe ich ob der berechnete hash wert mit dem übergebenen übereinstimmt, falls das so ist wird ein text ausgegeben, falls das nicht übereinstimmt wird der text aus der else-Bedingung ausgegeben
+
+### Testen: 
+
+1. 
+Kommando:
+```sh
+$ ./checkhash.sh datei.txt 32e118ebc71cd84c58bdc61e01179d0bec87bd406c80e8baa9d68f097af162d8
+```
+
+Ausgabe: 
+```sh
+OK: Die Datei ist unverändert
+```
+
+-> Das bedeutet dass der übergebene Hash wert und der berechnete Hash wert der Datei übereinstimmen
+
+2. 
+
+-> Zuest habe ich noch bei dem Text `IF Uebung` das U durch ein kleines u ausgetauscht
+
+Kommando:
+```sh
+$ ./checkhash.sh datei.txt 32e118ebc71cd84c58bdc61e01179d0bec87bd406c80e8baa9d68f097af162d8
+```
+
+Ausgabe: 
+```sh
+WARNUNG: Datei wurde verändert
+```
+
+-> Durch eine kleine Veränderung im Buchstaben ändert sich der Hash wert automatisch, deshalb erscheint eine Warunung
+
+3. 
+
+Kommando:
+```sh
+$ ./checkhash.sh unbekannt.txt 1234
+```
+
+Ausgabe:
+```
+Fehler: Datei existiert nicht
+```
+
+-> Die Datei die übergeben wird gibt es gar nicht deshalb wird die Fehlermeldung ausgegeben
+
+--- 
+
+### Challenge: Übung (Number Lines V1)
+
 <i>
+Schreibe ein Skript number.sh, das von der Kommandozeile aus aufgerufen werden kann.
+
+Angenommen es gibt die Datei test.txt mit Inhalt:
+
+```
+bbb eins
+ccc zwei
+aaa drei
+```
+Grundsätzlich kann das Skript mit einer Datei als Argument ausgeführt werden:
+```
+$ ./number.sh test.txt
+$ cat test.txt
+```
+```
+1 bbb eins
+2 ccc zwei
+3 aaa drei
+```
+Es werden die einzelnen Zeilen nummeriert (dafür kann das Tool nl verwendet werden). Achtung: Das Skript soll die Datei verändern, nicht ausgeben.
+
+Sollte die Datei nicht existieren, nicht lesbar (keine Leserechte) oder leer sein, soll ein entsprechender Fehlertext ausgegeben werden.
+
+</i>
+
+
+Kommando: 
+```sh
+datei1=$1
+
+
+
+
+if [ ! -f "$datei1" ]
+then
+    echo "Warnung: Datei existiert nicht"
+
+elif [ ! -r "$datei1" ]
+then
+    echo "Warnung: Keine Leserechte"
+
+elif [ ! -s "$datei1" ]
+then
+    echo "Warnung: Datei ist leer"
+
+else
+    nl -w 1 -s " " "$datei1" > temp.txt
+    mv temp.txt "$datei1"
+fi
+```
+
+Kurze Erklärung: 
+
+- Zuerst wird wieder eine Variable als Arguement deklariert
+- In den nächsten Schritten prüfe ich ob die Datei existiert `(-f)` , sie Leserechte hat `(-r)` und ob sie leer ist `(-s)`
+- Falls mit der Datei alles passt wird man in die else-Abfrage weitergeleitet
+- Mit `nl` werden zuerst alle Zeilen der Datei numeriert, danach wird mit `-w 1 -s` die Mindestbreite der Zeilennummern festgelegt. `-s " "` fügt ein Leerzeichen zwischen Nummer und Text ein. Danach wird nur noch die Datei angegeben, die nummeriert werden soll und das Ergebnis wird dann in eine temporäre datei gespeichert
+
+### Testen 
+
+1. 
+Kommando: 
+```sh
+ ./number.sh unbekannt.txt
+ ```
+
+Ausgabe:
+```sh
+Warnung: Datei existiert nicht
+```
+
+
+
+
+2. 
+
+-> Zuerst Leserechte entfernen mit : `$ chmod -r test.txt`
+
+Kommando:
+```sh
+./number.sh unbekannt.txt
+```
+
+Ausgabe:
+```sh
+Warnung: Keine Leserechte
+```
+
+3. 
+-> Leere Datei anlegen : `$ touch leer.txt`
+
+Kommando:
+```sh
+ ./number.sh leer.txt
+ ```
+
+
+Ausgabe: 
+```sh
+Warnung: Datei ist leer
+```
+
+--- 
+
+Anmerkung: 
+- Ich haber bei der Challange Übung KI benutzt weil ich nicht wusste wie ich nl benutzen sollte, der Bericht ist aber vollkommen selbst verfasst 
+
+- Nicht gemachte Aufgabe: 
+
+-> Challenge: Übung (Number Lines V2) 
